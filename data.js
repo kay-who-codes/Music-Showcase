@@ -9,7 +9,10 @@
        folder: "Files/<Album Name>",
        tracks: ["Track One", "Track Two", ...]
      }
-   Each track title must match its mp3 filename exactly, e.g.
+   Use YYYY-MM-DD for scheduled dates and omit releaseDate when
+   there is no confirmed date. Add a tracks array to make track
+   titles searchable for releases with an external player.
+   Each local track title must match its mp3 filename exactly, e.g.
    Files/<Album Name>/Track One.mp3
 
    HOW TO GET A BANDCAMP embed.albumId FOR A NEW RELEASE:
@@ -35,7 +38,6 @@ const ARTISTS = {
         title: "Inconsistence",
         artist: "Kay",
         tags: ["Comedy", "Rap"],
-        releaseDate: "Soon",
         coverArt: "Files/Inconsistence/Cover Art.png",
         tracks: ["Song_1", "Song_2", "Song_3", "Song_4", "Song_5"]
       },
@@ -44,7 +46,6 @@ const ARTISTS = {
         title: "Throwawai x",
         artist: "Kay",
         tags: ["Rap"],
-        releaseDate: "Soon",
         coverArt: "Files/Throwawai x/Cover Art.png",
         tracks: [
           "My Name is Kay",
@@ -74,7 +75,6 @@ const ARTISTS = {
         title: "Throwawai Unassigned",
         artist: "Kay",
         tags: ["Comedy", "Rap"],
-        releaseDate: "TBC",
         coverArt: "",
         tracks: [
           "Return of the Kay",
@@ -307,4 +307,11 @@ const SOCIAL_META = {
   instagram:  { label: "Instagram",  icon: "instagram" },
   soundcloud: { label: "SoundCloud", icon: "cloud" },
   tiktok:     { label: "TikTok",     icon: "tiktok" }
+};
+
+/* Audio source labels shown on cards */
+const AUDIO_SOURCES = {
+  bandcamp: "Bandcamp",
+  soundcloud: "SoundCloud",
+  local: "Local MP3s"
 };
