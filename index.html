@@ -171,7 +171,7 @@
      ============================================================ */
   .hero{
     position:relative;
-    padding:76px 0 64px;
+    padding:32px 0 38px;
     overflow:hidden;
     border-bottom:1px solid var(--border);
     text-align: center;           /* restored centering */
@@ -188,36 +188,13 @@
     pointer-events:none;
   }
   .hero-inner{ position:relative; z-index:1; }
-  .hero-eyebrow{
-    font-family:var(--font-mono);
-    text-transform:uppercase;
-    letter-spacing:2.5px;
-    font-size:0.72rem;
-    color:var(--accent);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
-    justify-content: center;      /* better centering for eyebrow */
-  }
-  .hero-eyebrow .dot{
-    width:7px; height:7px; border-radius:50%;
-    background:var(--accent2);
-    box-shadow:0 0 0 4px rgba(255,29,129,0.18);
-    animation:pulse 1.8s ease-in-out infinite;
-    flex:none;
-  }
-  @keyframes pulse{
-    0%,100%{ opacity:1; }
-    50%{ opacity:0.4; }
-  }
   h1.hero-title{
     font-family:var(--font-display);
     text-transform:uppercase;
-    font-size:clamp(2.2rem, 9vw, 6rem);
+    font-size:clamp(2rem, 6vw, 4.25rem);
     line-height:0.98;
     letter-spacing:-1px;
-    margin:0 0 20px;
+    margin:16px 0 10px;
     background:linear-gradient(180deg,#fff, #cfcfcf);
     -webkit-background-clip:text;
     background-clip:text;
@@ -250,7 +227,7 @@ body[data-theme="blue"] .hero::before {
     max-width:560px;
     color:var(--text-dim);
     font-size:1.05rem;
-    margin:0 auto 34px;           /* centered */
+    margin:0 auto;
   }
   .hero-actions{ 
     display:flex; 
@@ -271,7 +248,7 @@ body[data-theme="blue"] .hero::before {
   }
   .artist-toggle button{
     appearance:none; border:none; cursor:pointer;
-    padding: 12px 26px; border-radius: 999px;
+    min-height:44px; padding:8px 18px; border-radius:999px;
     font-family: var(--font-body); font-weight:700; font-size: 14.5px;
     color: var(--text-dim); background: transparent;
     transition: background .25s ease, color .25s ease, transform .15s ease;
@@ -281,6 +258,8 @@ body[data-theme="blue"] .hero::before {
     background: var(--gradient); color: #fff;
     box-shadow: 0 8px 22px -8px var(--accent);
   }
+  .artist-toggle button .selection-mark{ display:none; margin-right:7px; }
+  .artist-toggle button.active .selection-mark{ display:inline; }
   .artist-toggle button:active{ transform: scale(0.97); }
  
   .btn{
@@ -324,7 +303,37 @@ body[data-theme="blue"] .hero::before {
   /* ============================================================
      TAG FILTER PILLS
      ============================================================ */
-  .catalog-search{ padding-top:26px; }
+  .catalog-controls{
+    margin-top:20px;
+    padding:16px;
+    background:var(--bg-card);
+    border:1px solid var(--border-strong);
+    border-radius:var(--radius);
+  }
+  .catalog-fields{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:12px;
+  }
+  .catalog-field{ min-width:0; }
+  .catalog-feedback{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:10px;
+    min-height:44px;
+    color:var(--text-dim);
+    font-size:0.88rem;
+  }
+  .catalog-feedback [hidden]{ display:none; }
+  .catalog-feedback .pill{ text-transform:none; letter-spacing:normal; }
+  .catalog-feedback p{ margin:0; }
+  .track-match{ color:var(--text-dim); margin:4px 0 0; font-size:0.82rem; overflow-wrap:anywhere; }
+  @media (max-width:600px){
+    .catalog-fields{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .catalog-fields .search-field{ grid-column:1 / -1; }
+  }
   .catalog-field{
     display:grid;
     gap:8px;
@@ -332,7 +341,6 @@ body[data-theme="blue"] .hero::before {
     font-size:0.9rem;
     max-width:100%;
   }
-  .catalog-search .catalog-field{ width:400px; }
   .catalog-field input,
   .catalog-field select{
     width:100%;
@@ -345,7 +353,6 @@ body[data-theme="blue"] .hero::before {
     color-scheme:dark;
     font:inherit;
   }
-  .release-sort{ width:200px; margin-bottom:16px; }
   .filter-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:34px; }
   .pill{
     min-height:44px;
@@ -513,12 +520,12 @@ body[data-theme="blue"] .hero::before {
   .reveal-btn{
     align-self:flex-start;
     margin:12px 0 2px;
-    background:transparent;
-    border:1px solid var(--border-strong);
-    color:var(--text-dim);
+    background:var(--gradient);
+    border:1px solid transparent;
+    color:#fff;
     border-radius:999px;
-    padding:0 14px;
-    min-height:38px;
+    padding:0 16px;
+    min-height:44px;
     font-family:var(--font-mono);
     font-size:0.68rem;
     text-transform:uppercase;
@@ -538,7 +545,7 @@ body[data-theme="blue"] .hero::before {
     display:none;
   }
   .card.expanded .embed-wrap{ display:block; }
-  .card.expanded .link-row{ display:flex; }
+  .link-row.links-visible, .card.expanded .link-row{ display:flex; }
   .card.expanded .tracklist-wrap{ display:block; }
 
   /* Embedded streaming player (Bandcamp / SoundCloud) */
@@ -618,11 +625,55 @@ body[data-theme="blue"] .hero::before {
     width:1.4em;
   }
 
-.local-tracklist { margin-top: 12px; }
-.local-tracklist li { cursor: pointer; transition: color 0.15s; }
-.local-tracklist li:hover { color: var(--accent); }
-.local-tracklist li.playing { color: var(--accent); font-weight: 600; }
-.local-player audio { width: 100%; margin-top: 8px; }
+.local-tracklist li{ display:block; }
+.local-track{
+  display:grid;
+  grid-template-columns:1.4em minmax(0, 1fr) auto;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-height:44px;
+  padding:6px 8px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--bg-elev);
+  color:var(--text);
+  font:inherit;
+  text-align:left;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+.local-track:hover:not(:disabled), .local-track[aria-current="true"]{ border-color:var(--accent); }
+.local-track:disabled{ color:var(--text-dim); cursor:default; }
+.local-track-status{ color:var(--text-dim); font-size:0.72rem; }
+.now-playing{
+  position:fixed;
+  z-index:60;
+  inset:auto 0 0;
+  border-top:1px solid var(--border-strong);
+  background:var(--bg-elev);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.now-playing-inner{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 320px) auto;
+  align-items:center;
+  gap:8px 14px;
+}
+.now-playing-title{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.now-playing-details{ color:var(--text-dim); font-size:0.78rem; }
+.now-playing audio{ width:100%; height:42px; }
+.now-playing button{
+  min-width:44px; min-height:44px;
+  background:transparent; color:var(--text);
+  border:1px solid var(--border-strong); border-radius:var(--radius-sm);
+  font:inherit; cursor:pointer;
+}
+body.has-now-playing{ padding-bottom:calc(118px + env(safe-area-inset-bottom)); }
+@media (max-width:600px){
+  .now-playing-inner{ grid-template-columns:minmax(0, 1fr) auto; }
+  .now-playing audio{ grid-row:2; grid-column:1 / -1; }
+}
 
   /* ============================================================
      EMPTY STATE
@@ -661,7 +712,7 @@ body[data-theme="blue"] .hero::before {
     .wrap{ padding:0 16px; }
     .nav-links{ display:none; }
     .nav-inner{ padding:12px 16px; }
-    .hero{ padding:48px 0 40px; }
+    .hero{ padding:18px 0 24px; }
     section{ padding:38px 0; }
     .release-grid{ grid-template-columns:1fr; gap:18px; }
     .card-body{ padding:16px 16px 6px; }
@@ -703,21 +754,38 @@ body[data-theme="blue"] .hero::before {
        ========================================================= -->
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span> Streaming everywhere</p>
-      <h1 class="hero-title" id="heroTitle">Music</h1>
-      <p class="hero-sub" id="heroSub"></p>
       <div class="hero-actions">
-        <!-- Artist toggle: replaces the old "Listen to releases" / "Find me on streaming" buttons -->
         <div class="artist-toggle" id="artistToggle" role="group" aria-label="Choose artist"></div>
       </div>
+      <h1 class="hero-title" id="heroTitle">Music</h1>
+      <p class="hero-sub" id="heroSub"></p>
     </div>
   </section>
 
-  <div class="wrap catalog-search" role="search" aria-label="Music catalog">
-    <label class="catalog-field">
-      Search by release or track title
-      <input id="catalogQuery" type="search" aria-controls="upcomingGrid releaseGrid">
-    </label>
+  <div class="wrap">
+    <div class="catalog-controls" role="search" aria-label="Music catalog">
+      <div class="catalog-fields">
+        <label class="catalog-field search-field">
+          Search by release or track title
+          <input id="catalogQuery" type="search" aria-controls="upcomingGrid releaseGrid">
+        </label>
+        <div class="catalog-field">
+          <label for="catalogGenre">Genre</label>
+          <select id="catalogGenre" aria-controls="upcomingGrid releaseGrid"></select>
+        </div>
+        <div class="catalog-field">
+          <label for="releaseSort">Sort releases</label>
+          <select id="releaseSort" aria-controls="releaseGrid">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog-feedback">
+        <p id="catalogResults" role="status"></p>
+        <button id="clearFilters" class="pill" type="button" hidden>Clear filters</button>
+      </div>
+    </div>
   </div>
 
   <!-- =========================================================
@@ -747,15 +815,6 @@ body[data-theme="blue"] .hero::before {
         </div>
       </div>
 
-      <label class="catalog-field release-sort">
-        Sort by release date
-        <select id="releaseSort" aria-controls="releaseGrid">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-        </select>
-      </label>
-      <div class="filter-row" id="filterRow" role="group" aria-label="Filter releases by tag"></div>
-
       <div class="release-grid" id="releaseGrid"></div>
     </div>
   </section>
@@ -781,6 +840,17 @@ body[data-theme="blue"] .hero::before {
   <span>&copy; <span id="year"></span> <span id="footerArtist"></span>. All rights reserved.</span>
   <span>Audio sources include Bandcamp, SoundCloud, and local MP3s.</span>
 </footer>
+
+<aside class="now-playing" id="nowPlaying" aria-label="Local audio player" hidden>
+  <div class="wrap now-playing-inner">
+    <div aria-live="polite">
+      <strong class="now-playing-title" id="nowPlayingTitle"></strong>
+      <span class="now-playing-details" id="nowPlayingDetails"></span>
+    </div>
+    <audio id="localAudio" controls preload="none" aria-label="Local track playback"></audio>
+    <button id="closePlayer" type="button" aria-label="Close local player">×</button>
+  </div>
+</aside>
 
 <script src="./data.js"></script>
 <script>
@@ -865,16 +935,24 @@ function renderArtistToggle(){
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = artist.id === activeArtist ? "active" : "";
-    btn.textContent = artist.name;
+    const marker = document.createElement("span");
+    marker.className = "selection-mark";
+    marker.setAttribute("aria-hidden", "true");
+    marker.textContent = "✓";
+    btn.append(marker, artist.name);
+    btn.setAttribute("aria-pressed", String(artist.id === activeArtist));
     btn.addEventListener("click", () => {
       if (activeArtist === artist.id) return;
       activeArtist = artist.id;
       activeTag = "All";
-      renderArtistToggle();
+      for (const button of row.children){
+        const selected = button === btn;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      }
       renderHero();
       renderFilters();
-      renderReleases();
-      renderUpcoming();
+      renderCatalog();
       renderConnect();
     });
     row.appendChild(btn);
@@ -893,29 +971,32 @@ function renderHero(){
 /* =============================================================
    RENDER: FILTER PILLS
    ============================================================= */
-function collectTags(){
-  const set = new Set();
-  ARTISTS[activeArtist].releases.forEach(r => r.tags.forEach(t => set.add(t)));
-  return ["All", ...Array.from(set).sort()];
-}
- 
 function renderFilters(){
-  const row = document.getElementById("filterRow");
-  row.innerHTML = "";
-  collectTags().forEach(tag => {
-    const btn = document.createElement("button");
-    btn.className = "pill" + (tag === activeTag ? " active" : "");
-    btn.type = "button";
-    btn.textContent = tag;
-    btn.addEventListener("click", () => {
-      activeTag = tag;
-      renderFilters();
-      renderReleases();
-    });
-    row.appendChild(btn);
-  });
+  const { releases, upcoming } = ARTISTS[activeArtist];
+  const genres = new Set([...releases, ...upcoming].flatMap(album => album.tags));
+  const select = document.getElementById("catalogGenre");
+  select.replaceChildren(new Option("All genres", "All"));
+  for (const genre of [...genres].sort()){
+    select.add(new Option(genre, genre));
+  }
+  select.value = activeTag;
 }
- 
+
+function renderCatalog(){
+  const { releases, upcoming } = ARTISTS[activeArtist];
+  const matchingReleases = releases.filter(matchesCatalogFilters).sort(compareReleaseDates);
+  const matchingUpcoming = upcoming.filter(matchesCatalogFilters);
+  const count = matchingReleases.length + matchingUpcoming.length;
+  document.getElementById("catalogResults").textContent = count
+    ? count + (count === 1 ? " project" : " projects") + " · " +
+      matchingReleases.length + " released · " + matchingUpcoming.length + " upcoming"
+    : "No projects match your filters.";
+  document.getElementById("clearFilters").hidden = !catalogQuery && activeTag === "All";
+  renderReleases(matchingReleases);
+  renderUpcoming(matchingUpcoming);
+  updateLocalTrackButtons();
+}
+
 /* =============================================================
    RENDER: RELEASE CARDS
    ============================================================= */
@@ -932,9 +1013,26 @@ function formatDate(time){
   return new Date(time).toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" });
 }
 
-function matchesCatalogQuery(album){
-  const titles = [album.title, ...(album.tracks ?? []), ...(album.embed?.tracks ?? [])];
-  return !catalogQuery || titles.some(title => title.toLocaleLowerCase().includes(catalogQuery));
+function matchingTrackTitles(album){
+  if (!catalogQuery) return [];
+  const tracks = new Set([...(album.tracks ?? []), ...(album.embed?.tracks ?? [])]);
+  return [...tracks].filter(title => title.toLocaleLowerCase().includes(catalogQuery));
+}
+
+function matchesCatalogFilters(album){
+  return (activeTag === "All" || album.tags.includes(activeTag)) &&
+    (album.title.toLocaleLowerCase().includes(catalogQuery) || matchingTrackTitles(album).length > 0);
+}
+
+function showTrackMatches(body, album){
+  if (album.title.toLocaleLowerCase().includes(catalogQuery)) return;
+  const matches = matchingTrackTitles(album);
+  if (!matches.length) return;
+  const detail = document.createElement("p");
+  detail.className = "track-match";
+  detail.textContent = (matches.length === 1 ? "Matching track · " : "Matching tracks · ") +
+    matches.slice(0, 3).join(", ") + (matches.length > 3 ? " +" + (matches.length - 3) + " more" : "");
+  body.appendChild(detail);
 }
 
 function compareReleaseDates(first, second){
@@ -1025,73 +1123,181 @@ function buildTagChips(tags){
   return wrap;
 }
  
-/* Local MP3 player — used when a release's (or upcoming item's)
-   embed.type is "local". Expects embed.folder (e.g.
-   "Files/Throwawai x") and embed.tracks (array of track titles
-   that map 1:1 to "<folder>/<title>.mp3"). Renders a native
-   <audio> element plus a clickable tracklist, and auto-advances to
-   the next track when one finishes. */
+const localAudio = document.getElementById("localAudio");
+const nowPlaying = document.getElementById("nowPlaying");
+const nowPlayingTitle = document.getElementById("nowPlayingTitle");
+const nowPlayingDetails = document.getElementById("nowPlayingDetails");
+const localTrackChecks = new Map();
+let localQueue = null;
+let localIndex = -1;
+let playbackRequest = 0;
+
+function checkFileAudio(url){
+  return new Promise(resolve => {
+    const probe = document.createElement("audio");
+    function finish(state){
+      clearTimeout(timeout);
+      probe.onloadedmetadata = probe.onerror = null;
+      probe.removeAttribute("src");
+      probe.load();
+      resolve(state);
+    }
+    const timeout = setTimeout(() => finish("unknown"), 8000);
+    probe.onloadedmetadata = () => finish("available");
+    probe.onerror = () => finish("unavailable");
+    probe.preload = "metadata";
+    probe.src = url;
+  });
+}
+
+async function checkLocalTrack(url){
+  if (location.protocol === "file:") return checkFileAudio(url);
+  try {
+    const signal = AbortSignal.timeout(8000);
+    let response = await fetch(url, { method:"HEAD", signal });
+    const contentType = response.headers.get("Content-Type") || "";
+    if (response.status === 405 || response.status === 501 ||
+        (response.ok && !/^(audio\/|application\/octet-stream)/i.test(contentType))){
+      response = await fetch(url, { headers:{ Range:"bytes=0-0" }, signal });
+      if (response.body) response.body.cancel().catch(() => {});
+    }
+    if (response.status === 404 || response.status === 410 || (response.ok && /^text\/html\b/i.test(response.headers.get("Content-Type") || ""))){
+      return "missing";
+    }
+    return response.ok ? "available" : "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+function localTrack(album, title){
+  const folder = album.embed.folder.split("/").map(encodeURIComponent).join("/");
+  const url = new URL(folder + "/" + encodeURIComponent(title + ".mp3"), document.baseURI).href;
+  if (!localTrackChecks.has(url)){
+    const record = { state:"checking" };
+    record.check = checkLocalTrack(url).then(state => {
+      if (record.state === "checking") record.state = state;
+      return record.state;
+    });
+    localTrackChecks.set(url, record);
+  }
+  return { title, url, check:localTrackChecks.get(url).check };
+}
+
+function updateLocalTrackButtons(){
+  const current = localQueue?.tracks[localIndex];
+  const statusLabels = {
+    checking:"Checking…",
+    missing:"MP3 missing",
+    unavailable:"MP3 unavailable",
+    unknown:"Unverified"
+  };
+  for (const button of document.querySelectorAll(".local-track")){
+    const state = localTrackChecks.get(button.dataset.url).state;
+    button.disabled = state === "checking" || state === "missing" || state === "unavailable";
+    button.setAttribute("aria-current", String(button.dataset.url === current?.url));
+    button.querySelector(".local-track-status").textContent = statusLabels[state] || "";
+  }
+}
+
+function playLocalTrack(queue, index){
+  const track = queue.tracks[index];
+  if (!track) return;
+  const state = localTrackChecks.get(track.url).state;
+  if (state === "missing" || state === "unavailable") return;
+  playbackRequest++;
+  if (localQueue?.tracks[localIndex]?.url !== track.url) localAudio.src = track.url;
+  localQueue = queue;
+  localIndex = index;
+  nowPlayingTitle.textContent = track.title;
+  nowPlayingDetails.textContent = queue.album.title + " · " + queue.album.artist;
+  localAudio.setAttribute("aria-label", "Play " + track.title);
+  nowPlaying.hidden = false;
+  document.body.classList.add("has-now-playing");
+  updateLocalTrackButtons();
+  localAudio.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+}
+
+async function playNextLocalTrack(queue, start, card){
+  const request = ++playbackRequest;
+  for (let index = start; index < queue.tracks.length; index++){
+    const track = queue.tracks[index];
+    const record = localTrackChecks.get(track.url);
+    if (record.state === "checking") await record.check;
+    if (request !== playbackRequest || (card && (!card.isConnected || !card.classList.contains("expanded")))) return;
+    if (record.state === "available" || record.state === "unknown"){
+      playLocalTrack(queue, index);
+      return;
+    }
+  }
+}
+
+function playFirstLocalTrack(player, card){
+  if (localQueue?.album === player.album && !localAudio.ended && !localAudio.error){
+    if (localAudio.paused) playLocalTrack(localQueue, localIndex);
+    return;
+  }
+  playNextLocalTrack(player, 0, card);
+}
+
+localAudio.addEventListener("ended", () => {
+  if (localQueue) playNextLocalTrack(localQueue, localIndex + 1);
+});
+localAudio.addEventListener("error", () => {
+  if (!localQueue) return;
+  const track = localQueue.tracks[localIndex];
+  const record = localTrackChecks.get(track.url);
+  if (record.state !== "missing") record.state = "unavailable";
+  nowPlayingDetails.textContent = record.state === "missing" ? "MP3 missing" : "MP3 unavailable";
+  updateLocalTrackButtons();
+});
+document.getElementById("closePlayer").addEventListener("click", () => {
+  const currentButton = [...document.querySelectorAll(".local-track")].find(button =>
+    button.dataset.url === localQueue?.tracks[localIndex]?.url && button.getClientRects().length && !button.disabled
+  );
+  playbackRequest++;
+  localQueue = null;
+  localIndex = -1;
+  localAudio.pause();
+  localAudio.removeAttribute("src");
+  localAudio.load();
+  nowPlaying.hidden = true;
+  document.body.classList.remove("has-now-playing");
+  updateLocalTrackButtons();
+  (currentButton ?? document.getElementById("catalogQuery")).focus();
+});
+
 function buildLocalPlayer(album){
   const wrap = document.createElement("div");
   wrap.className = "embed-wrap local-player";
- 
-  const sourceTag = document.createElement("p");
-  sourceTag.className = "embed-source-tag";
-  sourceTag.textContent = "Playing local files";
-  wrap.appendChild(sourceTag);
- 
-  const audio = document.createElement("audio");
-  audio.controls = true;
-  audio.preload = "none";
-  wrap.appendChild(audio);
- 
   const list = document.createElement("ol");
   list.className = "tracklist local-tracklist";
- 
-  const trackUrl = (title) => `${album.embed.folder}/${title}.mp3`;
- 
-  let activeLi = null;
-  const loadTrack = (title, li, autoplay) => {
-    audio.src = trackUrl(title);
-    if (activeLi) activeLi.classList.remove("playing");
-    li.classList.add("playing");
-    activeLi = li;
-    if (autoplay) audio.play().catch(() => {});
-  };
- 
-  album.embed.tracks.forEach((title, i) => {
-    const li = document.createElement("li");
-    const num = document.createElement("span");
-    num.className = "tnum";
-    num.textContent = String(i + 1).padStart(2, "0");
-    const name = document.createElement("span");
-    name.textContent = title;
-    li.appendChild(num);
-    li.appendChild(name);
-    li.addEventListener("click", () => loadTrack(title, li, true));
-    list.appendChild(li);
+  const tracks = (album.embed.tracks ?? []).map(title => localTrack(album, title));
+  const player = { album, tracks, wrap, updateColor: () => {} };
+  tracks.forEach((track, index) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "local-track";
+    button.dataset.url = track.url;
+    const number = document.createElement("span");
+    number.className = "tnum";
+    number.textContent = String(index + 1).padStart(2, "0");
+    number.setAttribute("aria-hidden", "true");
+    const title = document.createElement("span");
+    title.textContent = track.title;
+    const status = document.createElement("span");
+    status.className = "local-track-status";
+    button.append(number, title, status);
+    button.addEventListener("click", () => playLocalTrack(player, index));
+    item.appendChild(button);
+    list.appendChild(item);
+    track.check.then(updateLocalTrackButtons);
   });
- 
-  // Auto-advance to the next track when one finishes
-  audio.addEventListener("ended", () => {
-    const items = Array.from(list.children);
-    const idx = items.indexOf(activeLi);
-    if (idx > -1 && idx < items.length - 1){
-      const nextLi = items[idx + 1];
-      loadTrack(album.embed.tracks[idx + 1], nextLi, true);
-    }
-  });
- 
   wrap.appendChild(list);
- 
-  // Preload the first track (not autoplaying) so controls aren't empty
-  if (album.embed.tracks.length){
-    loadTrack(album.embed.tracks[0], list.children[0], false);
-  }
- 
-  return { wrap, updateColor: () => {} }; // no dynamic accent needed for local playback
+  return player;
 }
- 
+
 /* Builds the player for a release — Bandcamp, SoundCloud, or a local
    mp3 folder, depending on where the release actually lives. Also
    used by upcoming items that have an embed field set. */
@@ -1151,31 +1357,42 @@ function buildEmbed(album, initialHex){
 }
  
 /* Toggle button that reveals/hides a card's tracklist + link row */
-function buildRevealButton(card, showLabel, hideLabel){
+function buildRevealButton(card, showLabel, hideLabel, player){
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "reveal-btn";
   const setLabel = () => {
-    btn.innerHTML = (card.classList.contains("expanded") ? hideLabel : showLabel) +
+    const expanded = card.classList.contains("expanded");
+    btn.setAttribute("aria-expanded", String(expanded));
+    btn.innerHTML = (expanded ? hideLabel : showLabel) +
       ' <span class="chev" aria-hidden="true">▾</span>';
   };
   setLabel();
+  if (player?.tracks?.length){
+    Promise.all(player.tracks.map(track => track.check)).then(states => {
+      if (states.every(state => state === "missing" || state === "unavailable")){
+        showLabel = "View tracklist";
+        hideLabel = "Hide tracklist";
+        const source = card.querySelector(".audio-source");
+        if (source) source.textContent = AUDIO_SOURCES.local + " · unavailable";
+        setLabel();
+      }
+    });
+  }
   btn.addEventListener("click", () => {
-    card.classList.toggle("expanded");
+    const expanded = card.classList.toggle("expanded");
     setLabel();
+    if (expanded && player?.tracks) playFirstLocalTrack(player, card);
   });
   return btn;
 }
  
-function renderReleases(){
+function renderReleases(filtered){
   const grid = document.getElementById("releaseGrid");
   grid.innerHTML = "";
  
   const releases = ARTISTS[activeArtist].releases;
-  const filtered = releases
-    .filter(release => (activeTag === "All" || release.tags.includes(activeTag)) && matchesCatalogQuery(release))
-    .sort(compareReleaseDates);
- 
+
   if (filtered.length === 0){
     const empty = document.createElement("div");
     empty.className = "empty-state";
@@ -1226,14 +1443,22 @@ function renderReleases(){
     meta.append(date, trackCount, buildAudioSource(album));
  
     body.appendChild(title);
+    showTrackMatches(body, album);
     body.appendChild(artist);
     body.appendChild(buildTagChips(album.tags));
     body.appendChild(meta);
-    body.appendChild(buildRevealButton(card, "Play &amp; links", "Hide player &amp; links"));
-    body.appendChild(embedResult.wrap);
+    if (album.embed){
+      body.appendChild(buildRevealButton(card, "Listen", "Hide player", embedResult));
+      body.appendChild(embedResult.wrap);
+    } else if (album.tracks?.length){
+      body.appendChild(buildRevealButton(card, "View tracklist", "Hide tracklist"));
+      body.appendChild(buildTracklist(album.tracks));
+    }
  
     content.appendChild(body);
-    content.appendChild(buildLinkChips(album.links));
+    const links = buildLinkChips(album.links);
+    if (!album.embed && !album.tracks?.length) links.classList.add("links-visible");
+    content.appendChild(links);
     card.appendChild(content);
  
     grid.appendChild(card);
@@ -1262,16 +1487,14 @@ function buildTracklist(tracks){
   return wrap;
 }
  
-function renderUpcoming(){
+function renderUpcoming(upcoming){
   const grid = document.getElementById("upcomingGrid");
   grid.innerHTML = "";
- 
-  const upcoming = ARTISTS[activeArtist].upcoming.filter(matchesCatalogQuery);
  
   if (upcoming.length === 0){
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = catalogQuery
+    empty.textContent = catalogQuery || activeTag !== "All"
       ? "No upcoming releases match your search."
       : "Nothing on the calendar right now — check back soon.";
     grid.appendChild(empty);
@@ -1310,6 +1533,7 @@ function renderUpcoming(){
     artist.textContent = album.artist;
  
     body.appendChild(title);
+    showTrackMatches(body, album);
     body.appendChild(artist);
     body.appendChild(buildTagChips(album.tags));
  
@@ -1322,8 +1546,9 @@ function renderUpcoming(){
     if (embedResult || hasTracks){
       body.appendChild(buildRevealButton(
         card,
-        embedResult ? "Play preview" : "Tracklist",
-        embedResult ? "Hide preview" : "Hide tracklist"
+        embedResult ? "Play preview" : "View tracklist",
+        embedResult ? "Hide preview" : "Hide tracklist",
+        embedResult
       ));
     }
  
@@ -1374,24 +1599,34 @@ function renderConnect(){
 /* =============================================================
    INIT
    ============================================================= */
-document.getElementById("catalogQuery").addEventListener("input", event => {
-  catalogQuery = event.currentTarget.value.trim().toLocaleLowerCase();
-  renderUpcoming();
-  renderReleases();
+const queryInput = document.getElementById("catalogQuery");
+const genreSelect = document.getElementById("catalogGenre");
+queryInput.addEventListener("input", () => {
+  catalogQuery = queryInput.value.trim().toLocaleLowerCase();
+  renderCatalog();
+});
+genreSelect.addEventListener("change", () => {
+  activeTag = genreSelect.value;
+  renderCatalog();
 });
 document.getElementById("releaseSort").addEventListener("change", event => {
   releaseSort = event.currentTarget.value;
-  renderReleases();
+  renderCatalog();
+});
+document.getElementById("clearFilters").addEventListener("click", () => {
+  queryInput.value = catalogQuery = "";
+  genreSelect.value = activeTag = "All";
+  renderCatalog();
+  queryInput.focus();
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 renderArtistToggle();
 renderHero();
 renderFilters();
-renderReleases();
-renderUpcoming();
+renderCatalog();
 renderConnect();
- 
+
 </script>
 </body>
 </html>
